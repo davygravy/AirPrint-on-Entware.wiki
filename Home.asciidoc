@@ -68,7 +68,9 @@ Look to see that cupsd, avahi-daemon and dbus are all running.  If all OK, then 
 
   http://192.168.11.100:631 
 
-You should see the standard CUPS webinterface.  If so, click on the Admin tab, and you'll see something similar to this:   image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png[CUPS Admin Webif]
+You should see the standard CUPS webinterface.  If so, click on the Admin tab, and you'll see something similar to this:  
+
+ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png[CUPS Admin Webif]
 
 
 
