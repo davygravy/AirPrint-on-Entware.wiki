@@ -1,0 +1,79 @@
+# AirPrint emulation on Entware-ng with fewer hiccups
+
+This intends to be a predictable, no-surprises, quick-starting, no-mess, no-fuss and relatively painless way to get AirPrint emulation working on a capable Entware-ng equipped router or other devices. I've tested it extensively on my TomatoUSB and MerlinWRT mipsel/mipselsf routers.  I have not tested it on ARM or other devices. 
+
+Thanks and acknowledgements to Alexander/ryzhovau and zyxmon from the Entware-ng project. Their Entware-ng project fills an important niche for those of us who want to get a bit more functionality out of our routers and other embedded devices.
+
+**Problem:** When trying to set up AirPrint emulation on a router or other such device, CUPS and some of the other packages seem to be missing some capabilities and components. In particular, CUPS is missing binaries, directories, and web-interface components.  For those with HP Printers, HPLIP is missing about 700 drivers.  Python-lxml is not in the Entware-ng repo at the time of writing this.
+
+**Solution:**  Re-roll the packages with fixes and some additions.  Note: The vanilla Entware-ng packages are great, but the maintainers are pretty much locked into the OpenWRT upstream content. So when we ask for changes to CUPS like including the web interface pages, they can't really custom-tailor that for us.
+
+_Security Comment:_  Make sure you read up on securing CUPS on your device.  Don't assume that the default cupsd.conf file included meets your security needs. 
+
+***
+**Instructions:**
+
+1. Assumptions and requirements
+* You have a capable Entware-compatible device with 2 USB ports.
+* Entware-ng is freshly installed, and you've got at least 500MB of space on the /opt partition.
+* The IP address of your router is 192.168.11.100, and its hostname is 'myrouter'.
+
+
+
+
+2. Install some base packages:
+
+    opkg update
+    opkg install terminfo zlib libjpeg libexpat dbus avahi file nano htop libbz2 wget
+
+
+
+
+3. Install AirPrint support packages:
+
+    opkg install cups cups-client cups-bsd cups-filters cups-ppdc ghostscript pycups -t /opt
+
+
+
+4.  Download AirPrint-Support-entware-ng-mipselsf tarball to /opt and untar.
+
+  cd /opt
+  wget-ssl --no-cert option...  <<URL of AirPrint-Support-entware-ng-mipselsf.tar.gz 
+  tar xzvf AirPrint-Support-entware-ng-mipselsf.tar.gz
+  cd AirPrint-Support-entware-ng-mipselsf
+  
+
+
+
+5.  Install components:
+
+ opkg --force-checksum install  opkg install cups_2.1.4-2_mipselsf.ipk libcups_2.1.4-2_mipselsf.ipk \
+ cups-bsd_2.1.4-2_mipselsf.ipk libcupsimage_2.1.4-2_mipselsf.ipk \
+ libcupsmime_2.1.4-2_mipselsf.ipk libcupsppdc_2.1.4-2_mipselsf.ipk \
+ cups-client_2.1.4-2_mipselsf.ipk cups-ppdc_2.1.4-2_mipselsf.ipk \
+ hplip_3.16.11-1_mipselsf.ipk python-lxml_3.7.1-1_mipselsf.ipk \
+ libcupscgi_2.1.4-2_mipselsf.ipk 
+
+
+
+6.   Restart all services; check to see that they are running.
+
+ /opt/etc/init.d/rc.unslung stop;  sleep 5;  /opt/etc/init.d/rc.unslung start
+ htop
+
+Look to see that cupsd, avahi-daemon and dbus are all running.  If all OK, then press "q" to quit htop.
+
+
+7.    Check that you can connect to the CUPS webif via browser.  Using Firefox, Chrome, or another browser, open the following URL: 
+
+  http://192.168.11.100:631 
+
+You should see the standard CUPS webinterface.  If so, click on the Admin tab, and you'll see something similar to this:   
+
+
+
+
+
+
+
+
