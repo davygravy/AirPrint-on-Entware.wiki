@@ -6,8 +6,8 @@ Due to some bugs in TomatoUSB, and also due to the lack of the usual 'user' stru
     echo "nogroup:x:114:nobody" >> /etc/group
     echo "nobody:*:114:114:avahi:/opt/sbin/avahi-daemon:/bin/false" >> /etc/passwd
 
-The first line is for CUPS to be able to function, and the next two lines are for an avahi user.  Keep in mind this varies from firmware to firmware.  
+The first line is for CUPS to be able to function, and the next two lines are for an avahi user.  
 
-Note that Optware required a different user to be added.
+Keep in mind that this varies by firmware.  Note also that Optware required a different user to be added.
 
 YMMV, google and research for your own solution, if needed.  If you need a more secure solution, find it and implement it.
