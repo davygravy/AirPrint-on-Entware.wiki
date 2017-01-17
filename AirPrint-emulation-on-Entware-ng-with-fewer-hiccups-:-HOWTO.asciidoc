@@ -61,9 +61,9 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 
 7.    Check that you can connect to the CUPS webif via browser.  Using Firefox, Chrome, or another browser, open the following URL  http://192.168.11.100:631  .  You should see the standard CUPS webinterface.  If so, click on the Admin tab, and you'll see something similar to the image below: 
 
- 
-   image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png[CUPS Admin Webif]
+image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png?raw=true[CUPS Admin Webif]
 
+[start=8]
 8.   Go to the Printers tab: select each of the the 2 'dummy' printers there, and under the smaller/secondary/lower Administration tab, choose delete (delete both dummy printers).  Confirm that you can make changes to CUPS and its configuration via the webif.
 
 9.   Click the "Add Printer" button.  Choose (probably) AppSocket/HP JetDirect.  Enter your router's IP address and port 9100, looking something like:
