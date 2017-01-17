@@ -18,7 +18,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * Entware-ng is freshly installed, and you've got at least 500MB of space on the /opt partition.
 * The IP address of your router is 192.168.11.100, and its hostname is 'myrouter'.
 * You have the correct users added to your router for avahi.
-
+* You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
 
 
 
@@ -29,39 +29,34 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 
 
 
-
-3. Install AirPrint support packages:
-
-    opkg install cups cups-client cups-bsd cups-filters cups-ppdc ghostscript pycups -t /opt
-
-
-
-4.  Download AirPrint-Support-entware-ng-mipselsf tarball to /opt and untar.
+3.  Download AirPrint-Support-entware-ng-mipselsf tarball to /opt and untar.
 
   cd /opt
   wget-ssl  --no-check-certificate https://github.com/davygravy/AirPrint-on-Entware/raw/master/AirPrint-Support-entware-ng-mipselsf.tar.gz
+  tar xzvf AirPrint-Support-entware-ng-mipselsf.tar.gz
   cd AirPrint-Support-entware-ng-mipselsf
   
 
 
 
-5.  Install components:
+4.  Install components:
 
- opkg --force-checksum install  opkg install cups_2.1.4-2_mipselsf.ipk libcups_2.1.4-2_mipselsf.ipk \
+ opkg --force-checksum install cups_2.1.4-2_mipselsf.ipk libcups_2.1.4-2_mipselsf.ipk \
  cups-bsd_2.1.4-2_mipselsf.ipk libcupsimage_2.1.4-2_mipselsf.ipk \
  libcupsmime_2.1.4-2_mipselsf.ipk libcupsppdc_2.1.4-2_mipselsf.ipk \
  cups-client_2.1.4-2_mipselsf.ipk cups-ppdc_2.1.4-2_mipselsf.ipk \
  hplip_3.16.11-1_mipselsf.ipk python-lxml_3.7.1-1_mipselsf.ipk \
- libcupscgi_2.1.4-2_mipselsf.ipk 
+ libcupscgi_2.1.4-2_mipselsf.ipk -t /opt
 
+5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
+    opkg install ghostscript python-cups -t /opt
 
-6.   Restart all services; check to see that they are running.
+6.   Restart all services.  Start htop and look to see that cupsd, avahi-daemon and dbus are all running.  If all is OK, then press "q" to quit htop.
 
  /opt/etc/init.d/rc.unslung stop;  sleep 5;  /opt/etc/init.d/rc.unslung start
  htop
-
-Look to see that cupsd, avahi-daemon and dbus are all running.  If all OK, then press "q" to quit htop.
+ q
 
 
 7.    Check that you can connect to the CUPS webif via browser.  Using Firefox, Chrome, or another browser, open the following URL: 
@@ -70,7 +65,34 @@ Look to see that cupsd, avahi-daemon and dbus are all running.  If all OK, then 
 
 You should see the standard CUPS webinterface.  If so, click on the Admin tab, and you'll see something similar to this:  
 
- image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png[CUPS Admin Webif]
+image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png[CUPS Admin Webif]
+
+8.   Go to the Printers tab: select each of the the 2 'dummy' printers there, and under the smaller/secondary/lower Administration tab, choose delete (delete both dummy printers).  Confirm that you can make changes to CUPS and its configuration via the webif.
+
+9.   Click the "Add Printer" button.  Choose (probably) AppSocket/HP JetDirect.  Enter your router's IP address and port 9100, looking something like:
+
+ socket://192.168.11.100:9100
+
+10.  Give it a Name, a Description, and a Location, AND check Share This Printer.
+
+11.  Choose the "Make" of your printer, and after a few moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
+
+12.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for print emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.
+
+13.  Under the Maintenance tab, chose "Print Test Page".  After 15 seconds or so a generic CUPS.  Don't go to the next step until you are sure that you can print the test page.
+
+14.  Download and run the Airprint-Generate.py script.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.
+
+15.  Restart avahi, cups and dbus.
+
+ /opt/etc/init.d/rc.unslung stop;  sleep 5;  /opt/etc/init.d/rc.unslung start
+
+16.  You should now be able to print directly from your iPhone or iPad.  Test, and troubleshoot if necessary.
+
+17.  Troubleshooting
+*
+*
+*
 
 
 
