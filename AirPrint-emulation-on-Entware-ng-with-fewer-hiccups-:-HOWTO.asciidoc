@@ -17,6 +17,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * You have a capable Entware-compatible device with 2 USB ports.
 * Entware-ng is freshly installed, and you've got at least 500MB of space on the /opt partition.
 * The IP address of your router is 192.168.11.100, and its hostname is 'myrouter'.
+* You have the correct users added to your router for avahi.
 
 
 
@@ -24,7 +25,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 2. Install some base packages:
 
     opkg update
-    opkg install terminfo zlib libjpeg libexpat dbus avahi file nano htop libbz2 wget
+    opkg install terminfo zlib libjpeg libexpat dbus avahi-daemon file nano htop libbz2 wget
 
 
 
