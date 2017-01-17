@@ -39,8 +39,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 4.  Download AirPrint-Support-entware-ng-mipselsf tarball to /opt and untar.
 
   cd /opt
-  wget-ssl --no-cert option...  <<URL of AirPrint-Support-entware-ng-mipselsf.tar.gz 
-  tar xzvf AirPrint-Support-entware-ng-mipselsf.tar.gz
+  wget-ssl  --no-check-certificate https://github.com/davygravy/AirPrint-on-Entware/raw/master/AirPrint-Support-entware-ng-mipselsf.tar.gz
   cd AirPrint-Support-entware-ng-mipselsf
   
 
