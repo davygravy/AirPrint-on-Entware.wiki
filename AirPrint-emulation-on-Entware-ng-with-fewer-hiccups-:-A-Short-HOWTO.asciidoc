@@ -19,6 +19,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * The IP address of your router is 'myrouter_ip', and its hostname is 'myrouter'.
 * You have the correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
+* Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.
 
 
 
@@ -92,10 +93,11 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 16.  You should now be able to print directly from your iPhone or iPad.  Test, and troubleshoot if necessary.
 
 17.  Troubleshooting
-*
-*
-*
 
+* Watch top or htop to see if ghostscript is processing the job.
+* Check /opt/var/log/cups/error_log to see what is happening.
+* Reboot your router.
+* 
 
 
 
