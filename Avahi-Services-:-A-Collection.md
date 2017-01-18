@@ -12,7 +12,7 @@ CUPS Admin Webif:  `CUPS-admin-Webif.service`
            <type>_http._tcp</type>
            <port>631</port>
          </service>
-      </service-group>`
+      </service-group>
 
 p910nd Printer:  `p910nd.service`
 
