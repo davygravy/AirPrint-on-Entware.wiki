@@ -52,6 +52,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
      opkg install ghostscript python-cups -t /opt
+     opkg install gutenprint  # this optional step is probably only for non-HP Printers
 
 6.   Restart all services.  Start htop and look to see that cupsd, avahi-daemon and dbus are all running.  If all is OK, then press "q" to quit htop.
 
@@ -69,7 +70,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 9.   Click the "Add Printer" button.  Choose (probably) AppSocket/HP JetDirect.  Enter your router's IP address and port 9100, looking something like:
 
-     socket://myrouter_ip:9100
+     socket://127.0.0.1:9100
 
 10.  Give it a Name, a Description, and a Location, AND check *Share This Printer*.
 
