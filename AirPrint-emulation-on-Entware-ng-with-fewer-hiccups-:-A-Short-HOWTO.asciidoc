@@ -76,11 +76,14 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 12.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for print emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.
 
-13.  Under the Maintenance tab, chose "Print Test Page".  After 15 seconds or so a generic CUPS.  Don't go to the next step until you are sure that you can print the test page.
+13.  Under the Maintenance tab, chose "Print Test Page".  After 15 seconds or so a generic CUPS printer test page should print out.  Don't go to the next step until you are sure that you can print the test page.
 
-14.  Run the airprint-generate.py script.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.
+14.  Down load the script called airprint-generate.py from Github.  Make it executable, and then it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.
 
+     wget-ssl --no-check-certificate https://raw.githubusercontent.com/tjfontaine/airprint-generate/master/airprint-generate.py
+     chmod +x airprint-generate.py
      python airprint-generate.py -d /opt/etc/avahi/services/
+     
 
 15.  Restart avahi, cups and dbus.
 
@@ -92,7 +95,6 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 *
 *
 *
-
 
 
 
