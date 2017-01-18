@@ -81,7 +81,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 13.  Under the *Maintenance* tab, chose "Print Test Page".  After 15-30 seconds or so a generic CUPS printer test page should print out.  Don't go to the next step until you are sure that you can print the test page.
 
-14.  Down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  
+14.  Down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  If your printer's name is "Drukkerij", then that ls command should yield output that mentions "AirPrint-Drukkerij". 
 
      wget-ssl --no-check-certificate https://raw.githubusercontent.com/tjfontaine/airprint-generate/master/airprint-generate.py
      chmod +x airprint-generate.py
@@ -101,7 +101,6 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 * Reboot your router.
 * Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
 * Check /opt/var/log/cups/error_log to see what is happening.
-
 
 
 
