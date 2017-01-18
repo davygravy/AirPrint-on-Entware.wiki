@@ -20,6 +20,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * You have the correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
 * Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.
+* If you need more security, then read the CUPS man pages and make it more secure.
 
 
 
@@ -68,7 +69,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 [start=8]
 8.   Go to the Printers tab: select each of the the 2 'dummy' printers there, and under the smaller/secondary/lower Administration tab, choose delete (delete both dummy printers).  Confirm that you can make changes to CUPS and its configuration via the webif.
 
-9.   Click the "Add Printer" button.  Choose (probably) AppSocket/HP JetDirect.  Enter your router's IP address and port 9100, looking something like:
+9.   Click the *Add Printer* button.  Choose (probably) *AppSocket/HP JetDirect*.  Enter your router's IP address and port 9100, looking something like:
 
      socket://127.0.0.1:9100
 
@@ -76,15 +77,16 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 11.  Choose the "Make" of your printer, and after a few moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
 
-12.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for print emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.
+12.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.
 
-13.  Under the Maintenance tab, chose "Print Test Page".  After 15 seconds or so a generic CUPS printer test page should print out.  Don't go to the next step until you are sure that you can print the test page.
+13.  Under the *Maintenance* tab, chose "Print Test Page".  After 15-30 seconds or so a generic CUPS printer test page should print out.  Don't go to the next step until you are sure that you can print the test page.
 
-14.  Down load the script called airprint-generate.py from Github.  Make it executable, and then it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.
+14.  Down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  
 
      wget-ssl --no-check-certificate https://raw.githubusercontent.com/tjfontaine/airprint-generate/master/airprint-generate.py
      chmod +x airprint-generate.py
      python airprint-generate.py -d /opt/etc/avahi/services/
+     ls /opt/etc/avahi/services/ | grep AirPrint
      
 
 15.  Restart avahi, cups and dbus.
@@ -93,13 +95,12 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 16.  You should now be able to print directly from your iPhone or iPad.  Test, and troubleshoot if necessary.
 
-17.  Troubleshooting
+17.  Troubleshooting:
 
-* Watch top or htop to see if ghostscript is processing the job.
-* Check /opt/var/log/cups/error_log to see what is happening.
+* Make sure that Step #13 worked!  If printing through CUPS via p910nd isn't working, then you aren't close yet.
 * Reboot your router.
-* 
-
+* Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
+* Check /opt/var/log/cups/error_log to see what is happening.
 
 
 
