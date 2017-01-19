@@ -25,8 +25,8 @@ Perhaps you have to disable 2-factor authentication?  Not sure anymore.  If that
      from bobsmith@gmail.com
      tls on
      tls_starttls on
-     tls_trust_file /opt/etc/ca-certificates.crt
-     # It can work without CA certificates but I recommend to use them (you can copy from Debian, apt-get install          ca-certificates, /etc/ssl/certs/ca-certificates.crt).
+     tls_trust_file /opt/etc/ssl/certs/ca-certificates.crt
+     # It can work without CA certificates but I recommend to use them (you can copy from Debian, apt-get install ca-certificates, /etc/ssl/certs/ca-certificates.crt).
      # Use "tls_certcheck off" if you don't have ca-certificates.crt file.
      # Log to a separate file; use with no options to disable this feature
      logfile /opt/var/log/msmtp.log
