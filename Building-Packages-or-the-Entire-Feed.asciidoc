@@ -17,3 +17,9 @@ All the directions are basically the same as what is posted at the Entware-ng gi
         file_size=$(ls -l $pkg | awk '{print $5}')
  
 4.  Creating an 'installer' dir for opkg.conf (custom), installer.sh, rc.unslung, rc.func, profile, and opkg (binary).  If there is a script that does this already, I haven't found it.  I may have to come up with my own.
+
+* From opkg-unsigned:  opkg 
+* Create your own based on the URL of your feed : opkg.conf
+* Supply your own copy of : installer.sh, rc.unslung, rc.func
+* Unknown function : profile
+
