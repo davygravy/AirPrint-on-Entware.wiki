@@ -6,7 +6,7 @@
 
 **Required Packages:**
 * msmtp
-* ???
+* ca-bundle  (ca-certs bundle, installed automatically as a dependency of msmtp)
 
 
 **Gmail-specific setup:**
@@ -33,5 +33,9 @@ Perhaps you have to disable 2-factor authentication?  Not sure anymore.  If that
      # Uncomment if you want to log to syslog facility, which is disabled by default
      #syslog LOG_MAIL
 
+
+Easy test invocation: (email sent to bobsmith@gmail.com)
+
+     echo "Hello this is sending email using msmtp" | msmtp  bobsmith@gmail.com
 
 
