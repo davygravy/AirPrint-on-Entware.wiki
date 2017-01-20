@@ -97,10 +97,14 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 17.  Troubleshooting:
 
-* Make sure that Step #13 worked!  If printing through CUPS via p910nd isn't working, then you aren't close yet.
-* Reboot your router.
-* Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
-* Check /opt/var/log/cups/error_log to see what is happening.
+*  *No output?*
+** Make sure that Step #13 worked!  If printing through CUPS via p910nd isn't working, then you aren't close yet.
+** Reboot your router.
+** Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
+** Check /opt/var/log/cups/error_log to see what is happening.
+*  *Prints, but sslllowwwwllly?*
+** Change your printer defaults to Fast Draft
+** Edit your printer's ppd (carefully) to use a lower resolution.  See `/etc/cups/ppd/`
 
 
 
