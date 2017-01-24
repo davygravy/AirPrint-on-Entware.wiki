@@ -21,6 +21,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
 * Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.
 * If you need more security, then read the CUPS man pages and make it more secure.
+* Note that your router could be *mipselsf* or *arm7soft*.  Choose appropriately and change commands as necessary.
 
 
 
@@ -38,10 +39,12 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
     tar xzvf AirPrint-Support-entware-ng-mipselsf.tar.gz
     cd AirPrint-Support-entware-ng-mipselsf
   
+For *arm7soft*, download the arm7soft tarball, and change your commands as appropriate.
 
+[start=4]
+4.  Install components: Choose either *mipselsf* or *arm7soft* : 
 
-
-4.  Install components:
+For *mipselsf* : 
 
     opkg --force-checksum install cups_2.1.4-2_mipselsf.ipk libcups_2.1.4-2_mipselsf.ipk \
     cups-bsd_2.1.4-2_mipselsf.ipk libcupsimage_2.1.4-2_mipselsf.ipk \
@@ -50,6 +53,9 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
     hplip_3.16.11-1_mipselsf.ipk python-lxml_3.7.1-1_mipselsf.ipk \
     libcupscgi_2.1.4-2_mipselsf.ipk cups-filters_1.13.0-1_mipselsf.ipk -t /opt
 
+For *arm7soft*, change your commands as appropriate.
+
+[start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
      opkg install ghostscript python-cups -t /opt
