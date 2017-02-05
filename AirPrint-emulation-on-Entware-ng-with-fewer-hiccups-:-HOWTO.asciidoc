@@ -30,8 +30,17 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
     opkg update
     opkg install terminfo zlib libjpeg libexpat dbus avahi-daemon file nano htop libbz2 wget
 
+Note that if you are running MerlinWRT, you will not normally have a "root" user, so you'll have to run dbus with another user, such as nobody.  To do this, edit /opt/share/dbus-1/system.conf and find the following line:
 
+     <!-- Run as special user -->
+     <user>root</user>
 
+and change it to:
+
+     <!-- Run as special user -->
+     <user>root</user>
+
+[start=3]
 3.  Download AirPrint-Support-entware-ng-mipselsf tarball to /opt and untar.
 
     cd /opt
