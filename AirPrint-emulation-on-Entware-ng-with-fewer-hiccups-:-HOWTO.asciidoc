@@ -22,6 +22,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.
 * If you need more security, then read the CUPS man pages and make it more secure.
 * Note that your router could be *mipselsf* or *arm7soft*.  Choose appropriately and change commands as necessary.
+* Be familiar and aware of the user structure and layout on *your* device's firmware.  For instance, MerlinWRT firmware does not have a _root_ user, but rather _admin_.  
 
 
 
