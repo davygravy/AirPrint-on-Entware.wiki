@@ -118,6 +118,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 ** Reboot your router.
 ** Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
 ** Check /opt/var/log/cups/error_log to see what is happening.
+*** See this ind of error?:  +error while loading shared libraries: libpoppler.so.65: cannot open shared object file: No such file or directory+  If so, you can fix this by creating a symlink to the actual library, with the required name.
 *  *Prints, but sslllowwwwllly?*
 ** Change your printer defaults to Fast Draft
 ** Edit your printer's ppd (carefully) to use a lower resolution.  See `/etc/cups/ppd/`
