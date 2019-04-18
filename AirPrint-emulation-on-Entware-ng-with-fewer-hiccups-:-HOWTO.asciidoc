@@ -100,15 +100,14 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
      chmod +x airprint-generate.py
      python airprint-generate.py -d /opt/etc/avahi/services/
      ls /opt/etc/avahi/services/ | grep AirPrint
-     
-
-15.  Restart avahi, cups and dbus.
+[start=14]
+14.  Restart avahi, cups and dbus.
 
      /opt/etc/init.d/rc.unslung stop;  sleep 5;  /opt/etc/init.d/rc.unslung start
 
-16.  You should now be able to print directly from your iPhone or iPad.  Test, and troubleshoot if necessary.
+15.  You should now be able to print directly from your iPhone or iPad.  Test, and troubleshoot if necessary.
 
-17.  Troubleshooting:
+16.  Troubleshooting:
 
 *  *No output?*
 ** Make sure that Step #13 worked!  If printing through CUPS via p910nd isn't working, then you aren't close yet.
