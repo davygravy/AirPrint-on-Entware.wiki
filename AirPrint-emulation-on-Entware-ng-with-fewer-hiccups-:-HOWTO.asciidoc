@@ -1,13 +1,13 @@
-# AirPrint emulation on Entware-ng with fewer hiccups
+# AirPrint emulation on Entware with fewer hiccups
 
-This intends to be a predictable, no-surprises, quick-starting, no-mess, no-fuss and relatively painless way to get AirPrint emulation working on a capable Entware-ng equipped router or other devices. I've tested it extensively on my TomatoUSB and MerlinWRT mipsel/mipselsf routers.  I have not tested it on ARM or other devices. 
+This intends to be a predictable, no-surprises, quick-starting, no-mess, no-fuss and relatively painless way to get AirPrint emulation working on a capable Entware equipped router or other devices. I've tested on my TomatoUSB arm7sf routers.
 
-Thanks and acknowledgements to Alexander/ryzhovau and zyxmon from the Entware-ng project. Their Entware-ng project fills an important niche for those of us who want to get a bit more functionality out of our routers and other embedded devices.
+Thanks and acknowledgements to ryzhovau, zyxmon and others from the Entware project. Their Entware project fills an important niche for those of us who want to get a bit more functionality out of our routers and other embedded devices.
 
-**Problem:** When trying to set up AirPrint emulation on a router or other such device, CUPS and some of the other packages seem to be missing some capabilities and components. In particular, CUPS is missing binaries, directories, and web-interface components.  For those with HP Printers, HPLIP is missing about 700 drivers.  Python-lxml is not in the Entware-ng repo at the time of writing this.
+**Problem:** When trying to set up AirPrint emulation on a router or other such device, CUPS and some of the other packages seem to be missing a few capabilities and components. In particular, CUPS needs avahi/bonjour support built in, which due to understandable upstream policies, is not likely to happen.  The vanilla Entware packages are great, but the maintainers are pretty much locked into the OpenWRT upstream content. So when we ask for changes to CUPS like avahi support, they can't really custom-tailor that for us.
 
-**Solution:**  Re-roll the packages with fixes and some additions.  Note: The vanilla Entware-ng packages are great, but the maintainers are pretty much locked into the OpenWRT upstream content. So when we ask for changes to CUPS like including the web interface pages, they can't really custom-tailor that for us.
 
+**Solution:**  Re-roll the packages with fixes and some additions.  Note: 
 _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don't assume that the default cupsd.conf file included meets your security needs. 
 
 ***
@@ -29,7 +29,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 2. Install some base packages, including a wget that can handle https URLs:
 
     opkg update
-    opkg install terminfo zlib libjpeg libexpat dbus avahi-daemon file nano htop libbz2 wget
+    opkg install terminfo zlib libjpeg libexpat dbus avahi-daemon file nano htop libbz2 wget openssh-sftp-server python-lxml
 
 Note that if you are running MerlinWRT, you will not normally have a "root" user, so you'll have to run dbus with another user, such as nobody.  To do this, edit /opt/share/dbus-1/system.conf and find the following line:
 
@@ -42,34 +42,30 @@ and change it to:
      <user>nobody</user>
 
 [start=3]
-3.  Download AirPrint-Support-entware-ng-mipselsf tarball to /opt and untar.
+3.  Download AirPrint-Support-entware-arm7sf tarball to /opt/tmp and untar.
 
-    cd /opt
-    wget-ssl  --no-check-certificate https://github.com/davygravy/AirPrint-on-Entware/raw/master/AirPrint-Support-entware-ng-mipselsf.tar.gz
-    tar xzvf AirPrint-Support-entware-ng-mipselsf.tar.gz
-    cd AirPrint-Support-entware-ng-mipselsf
+    cd /opt/tmp
+    wget-ssl  --no-check-certificate https://github.com/davygravy/AirPrint-on-Entware/raw/master/AirPrint-Support-entware-arm7sf.tar.gz
+    tar xzvf AirPrint-Support-entware-arm7sf.tar.gz
+    cd AirPrint-Support-entware-arm7sf
   
-For *armv7soft*, download the armv7soft tarball, and change your commands as appropriate.
+
 
 [start=4]
-4.  Install components: Choose either *mipselsf* or *armv7soft* : 
+4.  Install components: 
 
-For *mipselsf* : 
+For *arm7sf* : 
 
-    opkg --force-checksum install cups_2.1.4-2_mipselsf.ipk libcups_2.1.4-2_mipselsf.ipk \
-    cups-bsd_2.1.4-2_mipselsf.ipk libcupsimage_2.1.4-2_mipselsf.ipk \
-    libcupsmime_2.1.4-2_mipselsf.ipk libcupsppdc_2.1.4-2_mipselsf.ipk \
-    cups-client_2.1.4-2_mipselsf.ipk cups-ppdc_2.1.4-2_mipselsf.ipk \
-    hplip_3.16.11-1_mipselsf.ipk python-lxml_3.7.1-1_mipselsf.ipk \
-    libcupscgi_2.1.4-2_mipselsf.ipk cups-filters_1.13.0-1_mipselsf.ipk -t /opt
+    opkg --force-checksum install cups_2.2.10-2_arm7sf.ipk libcups_2.2.10_arm7sf.ipk \
+     cups-filters_1.22.1-2_mipselsf.ipk -t /opt
 
-For *armv7soft*, change your commands as appropriate.
 
 [start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
      opkg install ghostscript python-cups -t /opt
-     opkg install gutenprint  # this optional step is probably only for non-HP Printers
+     opkg install hplip-full -t /opt   # if you have HP printer(s)
+     opkg install gutenprint -t /opt   # this optional step is probably only for non-HP Printers
 
 6.   Restart all services.  Start htop and look to see that cupsd, avahi-daemon and dbus are all running.  If all is OK, then press "q" to quit htop.
 
@@ -83,23 +79,24 @@ For *armv7soft*, change your commands as appropriate.
 image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png?raw=true[CUPS Admin Webif]
 
 [start=8]
-8.   Go to the Printers tab: select each of the the 2 'dummy' printers there, and under the smaller/secondary/lower Administration tab, choose delete (delete both dummy printers).  Confirm that you can make changes to CUPS and its configuration via the webif.
-
-9.   Click the *Add Printer* button.  Choose (probably) *AppSocket/HP JetDirect*.  Enter your router's IP address and port 9100, looking something like:
+8.   Click the *Add Printer* button.  Choose (probably) *AppSocket/HP JetDirect*.  Enter your router's IP address and port 9100, looking something like:
 
      socket://127.0.0.1:9100
 
-10.  Give it a Name, a Description, and a Location, AND check *Share This Printer*.
+9.  Give it a Name, a Description, and a Location, AND check *Share This Printer*.
 
-11.  Choose the "Make" of your printer, and after a few moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
+10.  Choose the "Make" of your printer, and after a few moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
 
-12.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.
+11.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.
 
-13.  Under the *Maintenance* tab, chose "Print Test Page".  After 15-30 seconds or so a generic CUPS printer test page should print out.  Don't go to the next step until you are sure that you can print the test page.
+12.  Under the *Maintenance* tab, chose "Print Test Page".  After 10-20 seconds or so a generic CUPS printer test page should print out.  **Don't go to the next step until you are sure that you can print the test page.**
 
-14.  Down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  If your printer's name is "Drukkerij", then that ls command should yield output that mentions "AirPrint-Drukkerij". 
+13.  cd into the directory with files that you downloaded:
+     cd /opt/tmp/AirPrint-Support-entware-arm7sf 
 
-     wget-ssl --no-check-certificate https://raw.githubusercontent.com/tjfontaine/airprint-generate/master/airprint-generate.py
+...or you can down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  If your printer's name is "Drukkerij", then that ls command should yield output that mentions "AirPrint-Drukkerij". 
+
+     wget-ssl --no-check-certificate https://raw.githubusercontent.com/tjfontaine/airprint-generate/master/airprint-generate.py  #Optional, or if there is a newer version...
      chmod +x airprint-generate.py
      python airprint-generate.py -d /opt/etc/avahi/services/
      ls /opt/etc/avahi/services/ | grep AirPrint
@@ -118,7 +115,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 ** Reboot your router.
 ** Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
 ** Check /opt/var/log/cups/error_log to see what is happening.
-*** See this ind of error?:  +error while loading shared libraries: libpoppler.so.65: cannot open shared object file: No such file or directory+  If so, you can fix this by creating a symlink to the actual library, with the required name.
+*** See this kind of error?:  +error while loading shared libraries: libpoppler.so.65: cannot open shared object file: No such file or directory+  If so, you may be able to fix this by creating a symlink to the actual library, with the required name.
 *  *Prints, but sslllowwwwllly?*
 ** Change your printer defaults to Fast Draft
 ** Edit your printer's ppd (carefully) to use a lower resolution.  See `/etc/cups/ppd/`
