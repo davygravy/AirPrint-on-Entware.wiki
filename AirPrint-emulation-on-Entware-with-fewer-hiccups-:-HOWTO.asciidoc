@@ -21,15 +21,14 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
 * Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.
 * If you need more security, then read the CUPS man pages and make it more secure.
-* Note that your router could be *mipselsf* or *armv7soft*.  Choose appropriately and change commands as necessary.
 * Be familiar and aware of the user structure and layout on *your* device's firmware.  For instance, MerlinWRT firmware does not have a _root_ user, but rather _admin_.  
 
 
 
-2. Install some base packages, including a wget that can handle https URLs:
+2. Install some base packages, some necessary and others that can just make things easier (like sftp if you need to transfer some files in):
 
     opkg update
-    opkg install terminfo zlib libjpeg libexpat dbus avahi-daemon file nano htop libbz2 wget openssh-sftp-server python-lxml
+    opkg install terminfo zlib libjpeg libexpat dbus avahi-daemon avahi-utils file nano htop libbz2 openssh-sftp-server python-lxml
 
 Note that if you are running MerlinWRT, you will not normally have a "root" user, so you'll have to run dbus with another user, such as nobody.  To do this, edit /opt/share/dbus-1/system.conf and find the following line:
 
@@ -42,12 +41,11 @@ and change it to:
      <user>nobody</user>
 
 [start=3]
-3.  Download AirPrint-Support-entware-arm7sf tarball to /opt/tmp and untar.
+3.  Download AirPrint-Support-entware-armv7 tarball to /opt/tmp and untar.
 
     cd /opt/tmp
-    wget-ssl  --no-check-certificate https://github.com/davygravy/AirPrint-on-Entware/raw/master/AirPrint-Support-entware-arm7sf.tar.gz
-    tar xzvf AirPrint-Support-entware-arm7sf.tar.gz
-    cd AirPrint-Support-entware-arm7sf
+    tar xzvf airprint-support-armv7.tar.gz
+    cd airprint-support-armv7
   
 
 
@@ -56,8 +54,8 @@ and change it to:
 
 For *arm7sf* : 
 
-    opkg --force-checksum install cups_2.2.10-2_arm7sf.ipk libcups_2.2.10_arm7sf.ipk \
-     cups-filters_1.22.1-2_mipselsf.ipk -t /opt
+    opkg --force-checksum install cups_2.2.10-2_armv7-2.6.ipk libcups_2.2.10-2_armv7-2.6.ipk \
+    cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk -t /opt
 
 
 [start=5]
@@ -96,7 +94,6 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 ...or you can down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  If your printer's name is "Drukkerij", then that ls command should yield output that mentions "AirPrint-Drukkerij". 
 
-     wget-ssl --no-check-certificate https://raw.githubusercontent.com/tjfontaine/airprint-generate/master/airprint-generate.py  #Optional, or if there is a newer version...
      chmod +x airprint-generate.py
      python airprint-generate.py -d /opt/etc/avahi/services/
      ls /opt/etc/avahi/services/ | grep AirPrint
