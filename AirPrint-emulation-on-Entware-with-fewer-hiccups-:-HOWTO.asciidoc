@@ -54,8 +54,7 @@ and change it to:
 
 For *arm7sf* : 
 
-    opkg --force-checksum install cups_2.2.10-2_armv7-2.6.ipk libcups_2.2.10-2_armv7-2.6.ipk \
-    cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk -t /opt
+   opkg --force-checksum install cups_2.2.10-3_armv7-2.6.ipk libcups_2.2.10-3_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk
 
 
 [start=5]
@@ -90,7 +89,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 12.  Under the *Maintenance* tab, chose "Print Test Page".  After 10-20 seconds or so a generic CUPS printer test page should print out.  **Don't go to the next step until you are sure that you can print the test page.**
 
 13.  cd into the directory with files that you downloaded:
-     cd /opt/tmp/AirPrint-Support-entware-arm7sf 
+     cd airprint-support-armv7 
 
 ...or you can down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  If your printer's name is "Drukkerij", then that ls command should yield output that mentions "AirPrint-Drukkerij". 
 
