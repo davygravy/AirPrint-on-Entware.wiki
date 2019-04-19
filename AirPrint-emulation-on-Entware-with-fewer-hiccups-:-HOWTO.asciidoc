@@ -28,7 +28,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 2. Install some base packages, some necessary and others that can just make things easier (like sftp if you need to transfer some files in):
 
     opkg update
-    opkg install terminfo zlib libjpeg libexpat dbus avahi-daemon avahi-utils file nano htop libbz2 openssh-sftp-server python-lxml
+    opkg install wget terminfo zlib libjpeg libexpat dbus avahi-daemon avahi-utils file nano htop libbz2 openssh-sftp-server python-lxml
 
 Note that if you are running MerlinWRT, you will not normally have a "root" user, so you'll have to run dbus with another user, such as nobody.  To do this, edit /opt/share/dbus-1/system.conf and find the following line:
 
@@ -43,6 +43,7 @@ and change it to:
 [start=3]
 3.  Download AirPrint-Support-entware-armv7 tarball to /opt/tmp and untar.
 
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-armv7.tar.gz
     cd /opt/tmp
     tar xzvf airprint-support-armv7.tar.gz
     cd airprint-support-armv7
