@@ -19,7 +19,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * The IP address of your router is 'myrouter_ip', and its hostname is 'myrouter'.
 * You have the correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
-* Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.
+* Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.  You may have to enable swap space, and it might not work at all, depending on your router's RAM specs.
 * If you need more security, then read the CUPS man pages and make it more secure.
 * Be familiar and aware of the user structure and layout on *your* device's firmware.  For instance, MerlinWRT firmware does not have a _root_ user, but rather _admin_.  
 
@@ -41,9 +41,10 @@ and change it to:
      <user>nobody</user>
 
 [start=3]
-3.  Download AirPrint-Support-entware-armv7 tarball to /opt/tmp and untar.
+3.  Download AirPrint-Support-entware-armv7 or airprint-support-mipsel tarball to /opt/tmp and untar.
 
-    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-armv7.tar.gz
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-armv7.tar.gz  ### ARMV7 ONLY
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf.tar.gz    ### MIPSELSF ONLY
     cd /opt/tmp
     tar xzvf airprint-support-armv7.tar.gz
     cd airprint-support-armv7
@@ -57,6 +58,9 @@ For *arm7sf* :
 
    opkg --force-checksum install cups_2.2.10-3_armv7-2.6.ipk libcups_2.2.10-3_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk
 
+For *mipselsf* :
+
+   opkg --force-checksum install cups_2.2.10-2_armv7-2.6.ipk libcups_2.2.10-2_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_mipsel-3.4.ipk
 
 [start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
