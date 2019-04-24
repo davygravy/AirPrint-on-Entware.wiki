@@ -62,11 +62,15 @@ For *mipselsf* :
 
    opkg --force-checksum install cups_2.2.10-3_mipsel-3.4.ipk libcups_2.2.10-3_mipsel-3.4.ipk cups-filters_1.22.1-2_mipsel-3.4.ipk  liberation-fonts_2.00.1-1_mipsel-3.4.ipk
 
+For Entware-*ng* *mipselsf* (older legacy routers using Entware-ng):
+    opkg --force-checksum install cups_2.2.6-1_mipselsf.ipk cups-bsd_2.2.6-1_mipselsf.ipk cups-client_2.2.6-1_mipselsf.ipk cups-locales_2.2.6-1_mipselsf.ipk cups-ppdc_2.2.6-1_mipselsf.ipk libcups_2.2.6-1_mipselsf.ipk libcupscgi_2.2.6-1_mipselsf.ipk libcupsimage_2.2.6-1_mipselsf.ipk libcupsmime_2.2.6-1_mipselsf.ipk libcupsppdc_2.2.6-1_mipselsf.ipk liberation-fonts_2.00.1-1_mipselsf.ipk  cups-filters_1.3.17.9-1_mipselsf.ipk
+
 [start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
      opkg install ghostscript python-cups -t /opt
-     opkg install hplip-full -t /opt   # if you have HP printer(s)
+     opkg install hplip-full -t /opt   # if you have HP printer(s) on Entware
+     opkg install hplip -t /opt        # if you have HP printer(s) on Entware-NG
      opkg install gutenprint -t /opt   # this optional step is probably only for non-HP Printers
 
 6.   Restart all services.  Start htop and look to see that cupsd, avahi-daemon and dbus are all running.  If all is OK, then press "q" to quit htop.
