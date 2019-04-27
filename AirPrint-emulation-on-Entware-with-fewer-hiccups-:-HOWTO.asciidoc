@@ -22,6 +22,8 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.  You may have to enable swap space, and it might not work at all, depending on your router's RAM specs.
 * If you need more security, then read the CUPS man pages and make it more secure.
 * Be familiar and aware of the user structure and layout on *your* device's firmware.  For instance, MerlinWRT firmware does not have a _root_ user, but rather _admin_.  
+* **Read and follow** the directions say, not what they seem to say after a quick glance... This is said respectfully...there are a lot of steps to this, but I've tested it out on 4 different routers and it worked each time. YMMV.
+*  If you find a typo, please post an "Issue" so that it can be fixed.  Thanks.
 
 
 
