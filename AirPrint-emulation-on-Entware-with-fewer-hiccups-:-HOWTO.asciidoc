@@ -52,7 +52,7 @@ and change it to:
     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf.tar.gz?raw=true  -O airprint-support-mipselsf.tar.gz
     
     ### Older Routers with Entware-NG and a 2.6 kernel ONLY
-    wget-ssl --no-check-certificate  http://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz?raw=true -O airprint-support-mipselsf-k2.6-EntNG.tar.gz     
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz?raw=true -O airprint-support-mipselsf-k2.6-EntNG.tar.gz     
     
     
     ### substitute in YOUR variant's name according to your choice above...
