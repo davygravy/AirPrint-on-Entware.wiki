@@ -43,11 +43,20 @@ and change it to:
 [start=3]
 3.  Download AirPrint-Support-entware-armv7 or airprint-support-mipsel tarball to /opt/tmp and untar.
 
-    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-armv7.tar.gz  ### ARMV7 ONLY
-    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf.tar.gz    ### MIPSELSF ONLY
     cd /opt/tmp
-    tar xzvf airprint-support-armv7.tar.gz
-    cd airprint-support-armv7
+    
+    ### ARMV7 ONLY
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-armv7.tar.gz
+         
+    ### Newer MIPSELSF routers with a 3.4 kernel ONLY 
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf.tar.gz
+    
+    ### Older Routers with Entware-NG and a 2.6 kernel ONLY
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz     ### Older Routers with Entware-NG and a 2.6 kernel ONLY
+    
+    ### fill in YOUR variant's name according to your choice above...
+    tar xzvf airprint-support-<variant>.tar.gz
+    cd airprint-support-<variant>
   
 
 
@@ -62,16 +71,16 @@ For *mipselsf* :
 
    opkg --force-checksum install cups_2.2.10-3_mipsel-3.4.ipk libcups_2.2.10-3_mipsel-3.4.ipk cups-filters_1.22.1-2_mipsel-3.4.ipk  liberation-fonts_2.00.1-1_mipsel-3.4.ipk
 
-For Entware-*ng* *mipselsf* (older legacy routers using Entware-ng):
+For Entware-*ng* *mipselsf* (older legacy routers using Entware-ng, ie mipselsf-k2.6):
 
-    opkg --force-checksum install cups_2.2.6-1_mipselsf.ipk cups-bsd_2.2.6-1_mipselsf.ipk cups-client_2.2.6-1_mipselsf.ipk cups-locales_2.2.6-1_mipselsf.ipk cups-ppdc_2.2.6-1_mipselsf.ipk libcups_2.2.6-1_mipselsf.ipk libcupscgi_2.2.6-1_mipselsf.ipk libcupsimage_2.2.6-1_mipselsf.ipk libcupsmime_2.2.6-1_mipselsf.ipk libcupsppdc_2.2.6-1_mipselsf.ipk liberation-fonts_2.00.1-1_mipselsf.ipk  cups-filters_1.3.17.9-1_mipselsf.ipk
+    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  hplip_3.18.12-1_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts
 
 [start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
      opkg install ghostscript python-cups -t /opt
      opkg install hplip-full -t /opt   # if you have HP printer(s) on Entware
-     opkg install hplip -t /opt        # if you have HP printer(s) on Entware-NG
+     opkg install hplip_3.18.12-1_mipselsf.ipk -t /opt   # if you have HP printer(s) on Entware-NG
      opkg install gutenprint -t /opt   # this optional step is probably only for non-HP Printers
 
 6.   Restart all services.  Start htop and look to see that cupsd, avahi-daemon and dbus are all running.  If all is OK, then press "q" to quit htop.
@@ -86,20 +95,20 @@ For Entware-*ng* *mipselsf* (older legacy routers using Entware-ng):
 image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png?raw=true[CUPS Admin Webif]
 
 [start=8]
-8.   Click the *Add Printer* button.  Choose (probably) *AppSocket/HP JetDirect*.  Enter your router's IP address and port 9100, looking something like:
+8.   Click the *Add Printer* button.  Choose (probably) *AppSocket/HP JetDirect*.  Enter your router's loopback address and port 9100, looking something like:
 
      socket://127.0.0.1:9100
 
 9.  Give it a Name, a Description, and a Location, AND check *Share This Printer*.
 
-10.  Choose the "Make" of your printer, and after a few moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
+10.  Choose the "Make" of your printer, and after a some moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
 
 11.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.
 
 12.  Under the *Maintenance* tab, chose "Print Test Page".  After 10-20 seconds or so a generic CUPS printer test page should print out.  **Don't go to the next step until you are sure that you can print the test page.**
 
 13.  cd into the directory with files that you downloaded:
-     cd airprint-support-armv7 
+     cd airprint-support-<variant>
 
 ...or you can down load the python script called airprint-generate.py from https://github.com/tjfontaine/airprint-generate[TJFontaine's Github repo].  Make it executable, and then execute it.  It will create an avahi-service file and place it in /opt/etc/avahi/services/, and it will prepend "Airprint-" to the name you gave to your printer earlier in this process.  The command will take at perhaps 15 seconds, and should be non-verbose (generate no visible text output).  Check that it worked by listing the contents of +/opt/etc/avahi/services+ and scan for AirPrint- files.  If your printer's name is "Drukkerij", then that ls command should yield output that mentions "AirPrint-Drukkerij". 
 
