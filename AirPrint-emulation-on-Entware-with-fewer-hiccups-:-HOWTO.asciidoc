@@ -1,6 +1,6 @@
-# AirPrint emulation on Entware with fewer hiccups
+# AirPrint emulation on Entware/Entware-NG with fewer hiccups
 
-This intends to be a predictable, no-surprises, quick-starting, no-mess, no-fuss and relatively painless way to get AirPrint emulation working on a capable Entware equipped router or other devices. I've tested on my TomatoUSB arm7sf routers.
+This intends to be a predictable, no-surprises, quick-starting, no-mess, no-fuss and relatively painless way to get AirPrint emulation working on a capable Entware/Entware-NG equipped router or other devices. I've tested on my TomatoUSB arm7sf routers.
 
 Thanks and acknowledgements to ryzhovau, zyxmon and others from the Entware project. Their Entware project fills an important niche for those of us who want to get a bit more functionality out of our routers and other embedded devices.
 
@@ -15,7 +15,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 
 1. Assumptions and requirements
 * You have a capable Entware-compatible device with 2 USB ports.
-* Entware-ng is freshly installed, and you've got at least 500MB of space on the /opt partition.
+* Entware or Entware-ng is freshly installed, and you've got at least 500MB of space on the /opt partition.
 * The IP address of your router is 'myrouter_ip', and its hostname is 'myrouter'.
 * You have the correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
@@ -41,7 +41,7 @@ and change it to:
      <user>nobody</user>
 
 [start=3]
-3.  Download AirPrint-Support-entware-armv7 or airprint-support-mipsel tarball to /opt/tmp and untar.
+3.  For your variant (armv7, mipselsf-k3.4, or mipselsf-k2.6) download  airprint-support-mipsel-<variant>.tar.gz tarball to /opt/tmp and untar. 
 
     cd /opt/tmp
     
@@ -53,6 +53,7 @@ and change it to:
     
     ### Older Routers with Entware-NG and a 2.6 kernel ONLY
     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz     ### Older Routers with Entware-NG and a 2.6 kernel ONLY
+    
     
     ### fill in YOUR variant's name according to your choice above...
     tar xzvf airprint-support-<variant>.tar.gz
@@ -80,7 +81,11 @@ For Entware-*ng* *mipselsf* (older legacy routers using Entware-ng, ie mipselsf-
 
      opkg install ghostscript python-cups -t /opt
      opkg install hplip-full -t /opt   # if you have HP printer(s) on Entware
+     ## If you have an Entware-NG device and an HP Printer:
+     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/hplip_3.18.12-1_mipselsf.ipk
      opkg install hplip_3.18.12-1_mipselsf.ipk -t /opt   # if you have HP printer(s) on Entware-NG
+
+     ## If you have a Non-HP printer
      opkg install gutenprint -t /opt   # this optional step is probably only for non-HP Printers
 
 6.   Restart all services.  Start htop and look to see that cupsd, avahi-daemon and dbus are all running.  If all is OK, then press "q" to quit htop.
@@ -132,7 +137,25 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 *** See this kind of error?:  +error while loading shared libraries: libpoppler.so.65: cannot open shared object file: No such file or directory+  If so, you may be able to fix this by creating a symlink to the actual library, with the required name.
 *  *Prints, but sslllowwwwllly?*
 ** Change your printer defaults to Fast Draft
-** Edit your printer's ppd (carefully) to use a lower resolution.  See `/etc/cups/ppd/`
+** In the case that your router/device is a older mipsel device without a lot of RAM, you can edit the PPD for your printer.  You will probably be able to find your printer's PPD in /opt/etc/cups/ppd/.   You can attempt to edit it, and cut the resolution in 1/2 or 1/4.  In my HPC4480.ppd file, I replaced the original resolution (dpi) values :
+```
+*OutputMode Normal/Normal: "<</OutputType(0)/HWResolution[600 600]>>setpagedevice"
+*OutputMode Draft/Draft: "<</OutputType(-1)/HWResolution[300 300]>>setpagedevice"
+*OutputMode Best/Best: "<</OutputType(1)/HWResolution[600 600]>>setpagedevice"
+*OutputMode Photo/High-Resolution Photo: "<</OutputType(2)/HWResolution[1200 1200]>>setpagedevice"
+*OutputMode FastDraft/Fast Draft: "<</OutputType(-2)/HWResolution[300 300]>>setpagedevice"
+```
+with resolution that is 1/4 (or 1/2)  of the values above:
+```
+*OutputMode Normal/Normal: "<</OutputType(0)/HWResolution[150 150]>>setpagedevice"
+*OutputMode Draft/Draft: "<</OutputType(-1)/HWResolution[75 75]>>setpagedevice"
+*OutputMode Best/Best: "<</OutputType(1)/HWResolution[300 300]>>setpagedevice"
+*OutputMode Photo/High-Resolution Photo: "<</OutputType(2)/HWResolution[300 300]>>setpagedevice"
+*OutputMode FastDraft/Fast Draft: "<</OutputType(-2)/HWResolution[75 75]>>setpagedevice"
+```
+This doesn't affect true text, but does make graphics (jpeg, png, etc) more pixelated.  So I find it is fine for emails and the like, but not so good for pictures where you want to see details.  The tradeoff is that now jobs are printed nearly instantaneously.
+
+
 
 
 
