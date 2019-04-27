@@ -1,6 +1,6 @@
 # AirPrint emulation on Entware/Entware-NG with fewer hiccups
 
-This intends to be a predictable, no-surprises, quick-starting, no-mess, no-fuss and relatively painless way to get AirPrint emulation working on a capable Entware/Entware-NG equipped router or other devices. I've tested on my TomatoUSB arm7sf routers.
+This intends to be a predictable, no-surprises, quick-starting, no-mess, no-fuss and relatively painless way to get AirPrint emulation working on a capable Entware/Entware-NG equipped router or other devices. I've tested on my TomatoUSB/Merlin armv7 and mipselsf-k2.6 routers.
 
 Thanks and acknowledgements to ryzhovau, zyxmon and others from the Entware project. Their Entware project fills an important niche for those of us who want to get a bit more functionality out of our routers and other embedded devices.
 
@@ -55,7 +55,7 @@ and change it to:
     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz     ### Older Routers with Entware-NG and a 2.6 kernel ONLY
     
     
-    ### fill in YOUR variant's name according to your choice above...
+    ### substitute in YOUR variant's name according to your choice above...
     tar xzvf airprint-support-<variant>.tar.gz
     cd airprint-support-<variant>
   
