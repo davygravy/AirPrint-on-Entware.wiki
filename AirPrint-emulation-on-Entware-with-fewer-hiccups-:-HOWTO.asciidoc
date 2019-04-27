@@ -46,13 +46,13 @@ and change it to:
     cd /opt/tmp
     
     ### ARMV7 ONLY
-    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-armv7.tar.gz
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-armv7.tar.gz?raw=true  -O  airprint-support-armv7.tar.gz
          
     ### Newer MIPSELSF routers with a 3.4 kernel ONLY 
-    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf.tar.gz
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf.tar.gz?raw=true  -O airprint-support-mipselsf.tar.gz
     
     ### Older Routers with Entware-NG and a 2.6 kernel ONLY
-    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz     ### Older Routers with Entware-NG and a 2.6 kernel ONLY
+    wget-ssl --no-check-certificate  http://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz?raw=true -O airprint-support-mipselsf-k2.6-EntNG.tar.gz     
     
     
     ### substitute in YOUR variant's name according to your choice above...
@@ -74,27 +74,37 @@ For *mipselsf* :
 
 For Entware-*ng* *mipselsf* (older legacy routers using Entware-ng, ie mipselsf-k2.6):
 
-    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  hplip_3.18.12-1_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts
+    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts
 
 [start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
-     opkg install ghostscript python-cups -t /opt
-     opkg install hplip-full -t /opt   # if you have HP printer(s) on Entware
-     ## If you have an Entware-NG device and an HP Printer:
-     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/hplip_3.18.12-1_mipselsf.ipk
-     opkg install hplip_3.18.12-1_mipselsf.ipk -t /opt   # if you have HP printer(s) on Entware-NG
+All variants=**Everyone**
+```
+opkg install ghostscript python-cups -t /opt
+```
 
-     ## If you have a Non-HP printer
-     opkg install gutenprint -t /opt   # this optional step is probably only for non-HP Printers
+If you have an **HP Printer and Entware:**
+```
+opkg install hplip-full -t /opt 
+```
 
+If you have an **HP Printer and Entware-NG:**
+```
+wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/hplip_3.18.12-1_mipselsf.ipk?raw=true -O hplip_3.18.12-1_mipselsf.ipk
+opkg install --force-checksum hplip_3.18.12-1_mipselsf.ipk
+```
+
+If you have a **Non-HP printer** (maybe this will work... check your docs of your printer)
+```
+opkg install gutenprint -t /opt 
+```
 6.   Restart all services.  Start htop and look to see that cupsd, avahi-daemon and dbus are all running.  If all is OK, then press "q" to quit htop.
-
+```
      /opt/etc/init.d/rc.unslung stop;  sleep 5;  /opt/etc/init.d/rc.unslung start
      htop
      q
-
-
+```
 7.    Check that you can connect to the CUPS webif via browser.  Using Firefox, Chrome, or another browser, open the following URL  http://myrouter_ip:631  .  You should see the standard CUPS webinterface.  If so, click on the Admin tab, and you'll see something similar to the image below: 
 
 image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_webif.png?raw=true[CUPS Admin Webif]
@@ -108,7 +118,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 10.  Choose the "Make" of your printer, and after a some moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
 
-11.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.
+11.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.   *Also, under *Printers>Administration*: choose your printer as the "Set as Server Default" option.
 
 12.  Under the *Maintenance* tab, chose "Print Test Page".  After 10-20 seconds or so a generic CUPS printer test page should print out.  **Don't go to the next step until you are sure that you can print the test page.**
 
@@ -130,11 +140,12 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 16.  Troubleshooting:
 
 *  *No output?*
-** Make sure that Step #13 worked!  If printing through CUPS via p910nd isn't working, then you aren't close yet.
+** Make sure that Step #12 worked!  If printing a test page through CUPS via p910nd isn't working, then you aren't close yet.  You may want to try to use `lp` to print some simple text as a test. For instance `echo testing | lp`   .
 ** Reboot your router.
 ** Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
-** Check /opt/var/log/cups/error_log to see what is happening.
-*** See this kind of error?:  +error while loading shared libraries: libpoppler.so.65: cannot open shared object file: No such file or directory+  If so, you may be able to fix this by creating a symlink to the actual library, with the required name.
+** Set CUPS to save debug info to the error log.  Check /opt/var/log/cups/error_log to see what is happening.
+*** See this kind of error?:  `error while loading shared libraries: libpoppler.so.65: cannot open shared object file: No such file or directory`  If so, you may be able to fix this by creating a symlink to the actual library, with the required name.
+*** CUPS says "Filter failed" probably means a driver is incorrect somewhere.
 *  *Prints, but sslllowwwwllly?*
 ** Change your printer defaults to Fast Draft
 ** In the case that your router/device is a older mipsel device without a lot of RAM, you can edit the PPD for your printer.  You will probably be able to find your printer's PPD in /opt/etc/cups/ppd/.   You can attempt to edit it, and cut the resolution in 1/2 or 1/4.  In my HPC4480.ppd file, I replaced the original resolution (dpi) values :
