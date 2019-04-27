@@ -15,7 +15,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 
 1. Assumptions and requirements
 * You have a capable Entware-compatible device with 2 USB ports.
-* Entware or Entware-ng is freshly installed, and you've got at least 500MB of space on the /opt partition.
+* Entware or Entware-ng is freshly installed, and you've got at least 500MB of space on the /opt partition.  NOTE:  This has not been tested with **Entware-backports**, only with Entware and Entware-ng.
 * The IP address of your router is 'myrouter_ip', and its hostname is 'myrouter'.
 * You have the correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
