@@ -169,7 +169,7 @@ with resolution that is 1/4 (or 1/2)  of the values above:
 *OutputMode Photo/High-Resolution Photo: "<</OutputType(2)/HWResolution[300 300]>>setpagedevice"
 *OutputMode FastDraft/Fast Draft: "<</OutputType(-2)/HWResolution[75 75]>>setpagedevice"
 ```
-This doesn't affect true text, but does make graphics (jpeg, png, etc) more pixelated.  So I find it is fine for emails and the like, but not so good for pictures where you want to see details.  The tradeoff is that now jobs are printed nearly instantaneously.
+This can make both text and graphics more pixelated.  So I find it is fine for emails and the like, but not so good for pictures where you want to see details.  The tradeoff is that now jobs are printed nearly instantaneously.
 
 
 
