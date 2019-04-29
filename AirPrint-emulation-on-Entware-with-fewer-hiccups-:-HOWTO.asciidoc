@@ -53,7 +53,7 @@ and change it to:
     ### Newer MIPSELSF routers with a 3.4 kernel ONLY 
     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf.tar.gz?raw=true  -O airprint-support-mipselsf.tar.gz
     
-    ### Older Routers with Entware-NG and a 2.6 kernel ONLY
+    ### Older MIPSELSF Routers with Entware-NG and a 2.6 kernel ONLY
     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz?raw=true -O airprint-support-mipselsf-k2.6-EntNG.tar.gz     
     
     
