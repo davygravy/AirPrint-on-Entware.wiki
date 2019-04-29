@@ -19,8 +19,8 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * The IP address of your router is 'myrouter_ip', and its hostname is 'myrouter'.
 * You have the correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.
 * You have a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
-* Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.  **You will most likely need to enable swap space, especially if your router has less than 256MB of RAM. SWAP!**
-* Read and heed the Troubleshooting section at the end.
+* **You will most likely need to enable swap space, especially if your router has less than 256MB of RAM. SWAP!**  Know the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.  
+* Read and heed the Troubleshooting section at the end, especially if you have a router with less than 256MB of RAM.
 * If you need more security, then read the CUPS man pages and make it more secure.
 * Be familiar and aware of the user structure and layout on *your* device's firmware.  For instance, MerlinWRT firmware does not have a _root_ user, but rather _admin_.  
 * **Read and follow** the directions say, not what they seem to say after a quick glance... This is said respectfully...there are a lot of steps to this, but I've tested it out on 4 different routers and it worked each time. YMMV.
