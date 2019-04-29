@@ -148,7 +148,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 ** Watch top or htop to see if ghostscript is processing the job when you print via AirPrint.
 ** Set CUPS to save debug info to the error log.  Check /opt/var/log/cups/error_log to see what is happening.
 *** See this kind of error?:  `error while loading shared libraries: libpoppler.so.65: cannot open shared object file: No such file or directory`  If so, you may be able to fix this by creating a symlink to the actual library, with the required name.
-*** CUPS says "Filter failed" probably means a driver is incorrect somewhere.
+*** CUPS says "Filter failed" is perhaps one of the least helpful diagnostic messages ever designed.  It could be a driver problem, your router running out of memory/RAM, or quite a few other things.
 *  *Prints, but sslllowwwwllly?*
 ** Change your printer defaults to Fast Draft
 ** In the case that your router/device is a older mipsel device without a lot of RAM, you can edit the PPD for your printer.  You will probably be able to find your printer's PPD in /opt/etc/cups/ppd/.   You can attempt to edit it, and cut the resolution in 1/2 or 1/4.  In my HPC4480.ppd file, I replaced the original resolution (dpi) values :
