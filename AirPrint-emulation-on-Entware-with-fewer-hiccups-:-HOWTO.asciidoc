@@ -84,27 +84,27 @@ Feedname points to the variant name:
 
 For *armv7* : 
 
-   opkg --force-checksum install cups_2.2.10-3_armv7-2.6.ipk libcups_2.2.10-3_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk
+   opkg --force-checksum install cups_2.2.10-3_armv7-2.6.ipk libcups_2.2.10-3_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk ghostscript
 
 For *mipselsf* :
 
-   opkg --force-checksum install cups_2.2.10-3_mipsel-3.4.ipk libcups_2.2.10-3_mipsel-3.4.ipk cups-filters_1.22.1-2_mipsel-3.4.ipk  liberation-fonts_2.00.1-1_mipsel-3.4.ipk
+   opkg --force-checksum install cups_2.2.10-3_mipsel-3.4.ipk libcups_2.2.10-3_mipsel-3.4.ipk cups-filters_1.22.1-2_mipsel-3.4.ipk  liberation-fonts_2.00.1-1_mipsel-3.4.ipk ghostscript
 
 For *mipselsf-k2.6-EntNG* (older legacy routers using Entware-ng and kernel 2.6):
 
-    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts
+    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts ghostscript_9.26-2_mipselsf.ipk 
 
 
 For *mipselsf-k2.6-EntBP* (older legacy routers using Entware-backports and kernel 2.6):
 
-    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts
+     opkg install --force-checksum cups_2.2.10-3_mipselsf.ipk libcups_2.2.10-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk ghostscript_9.26-2_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts_2.00.1-1_mipselsf.ipk
 
 [start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
 All variants=**Everyone**
 ```
-opkg install ghostscript python-cups -t /opt
+opkg install python-cups openssh-sftp-server python-lxml nano 
 ```
 
 If you have an **HP Printer and Entware:**
@@ -116,6 +116,13 @@ If you have an **HP Printer and Entware-NG:**
 ```
 wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/hplip_3.18.12-1_mipselsf.ipk?raw=true -O hplip_3.18.12-1_mipselsf.ipk
 opkg install --force-checksum hplip_3.18.12-1_mipselsf.ipk
+```
+
+
+If you have an **HP Printer and Entware-Backports:**
+```
+wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/hplip_3.18.12-1a_mipselsf.ipk?raw=true -O hplip_3.18.12-1a_mipselsf.ipk
+opkg install --force-checksum hplip_3.18.12-1a_mipselsf.ipk
 ```
 
 If you have a **Non-HP printer** (maybe this will work... check your docs of your printer)
