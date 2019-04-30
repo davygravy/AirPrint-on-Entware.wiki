@@ -51,7 +51,8 @@ and change it to:
 [start=3]
 3.  Choose your variant and  download the airprint-support-<variant>.tar.gz tarball to /opt/tmp and untar. 
 
-Feedname points to the variant name
+Feedname points to the variant name:
+
 * Entware armv7-k2.6 -> armv7
 * Entware mipselsf-k3.4 -> mipselsf
 * Entware-ng  ->  mipselsf-k2.6-EntNG
