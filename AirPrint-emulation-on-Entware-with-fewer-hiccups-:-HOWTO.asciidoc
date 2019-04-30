@@ -49,7 +49,7 @@ and change it to:
      <user>nobody</user>
 
 [start=3]
-3.  Choose your variant and  download the airprint-support-<variant>.tar.gz tarball to /opt/tmp and untar. 
+3.  Choose **your** variant and  download the airprint-support-<variant>.tar.gz tarball to /opt/tmp and untar. 
 
 Feedname points to the variant name:
 
