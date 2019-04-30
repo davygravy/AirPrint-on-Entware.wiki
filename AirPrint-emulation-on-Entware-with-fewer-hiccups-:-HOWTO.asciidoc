@@ -19,9 +19,9 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 ** Entware [ arm7-k2.6 and mipselsf-k3.4 only ]
 ** Entware-ng  [ mipselsf; ie. really mipselsf-k2.6 ]
 ** Entware-backports [ as of 4/30/19, support is _experimental_ ; this should be normalized soon ]
-* at least **500MB of space** on the /opt partition. 
-* **SWAP! You will most likely need to enable swap space, especially if your router has less than 256MB of RAM. **  If  `free`   shows that you have less than 128000 free kb of memory, then you will almost certainly need to turn on swap.  The more complex the printing job, the more memory your system will need. 
-* **IP address** of your router is 'myrouter_ip', and its hostname is 'myrouter'.
+* at least **500MB of space** on the /opt partition; recommedation : 2GB
+* **SWAP! You will most likely need to enable swap space, especially if your router has less than 256MB of RAM. **  If  `free`   shows that you have less than 128000 free kb of memory, then you will almost certainly need to turn on swap.  The more complex the printing job, the more memory your system will need; recommendation : 500MB minumum.
+* **IP address** of your router is 'myrouter_ip', and its **hostname** is 'myrouter'.
 * correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.  [ see https://github.com/davygravy/AirPrint-on-Entware/wiki/Avahi-and-CUPS-user-setup-on-Entware-ng[Avahi and CUPS user setup on Entware] ]
 * a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
 * realization of the limitations of your router/device and its CPU.  Don't expect it to be instantaneous: Broadcom and ARM router CPU's are not desktop/laptop CPU's, so know that it might take 15 seconds or more to print an email, for instance.  
@@ -49,7 +49,14 @@ and change it to:
      <user>nobody</user>
 
 [start=3]
-3.  For your variant (armv7, mipselsf-k3.4, or mipselsf-k2.6) download  airprint-support-<variant>.tar.gz tarball to /opt/tmp and untar. 
+3.  Choose your variant and  download the airprint-support-<variant>.tar.gz tarball to /opt/tmp and untar. 
+
+Feedname points to the variant name
+* Entware armv7-k2.6 -> armv7
+* Entware mipselsf-k3.4 -> mipselsf
+* Entware-ng  ->  mipselsf-k2.6-EntNG
+* Entware-backports  ->  mipselsf-k2.6-EntBP
+
 
     cd /opt/tmp
     
@@ -62,6 +69,8 @@ and change it to:
     ### Older MIPSELSF Routers with Entware-NG and a 2.6 kernel ONLY
     wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntNG.tar.gz?raw=true -O airprint-support-mipselsf-k2.6-EntNG.tar.gz     
     
+    ### Older MIPSELSF Routers with Entware-backports and a 2.6 kernel ONLY
+    wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/airprint-support-mipselsf-k2.6-EntBP.tar.gz?raw=true -O airprint-support-mipselsf-k2.6-EntBP.tar.gz   
     
     ### substitute in YOUR variant's name according to your choice above...
     tar xzvf airprint-support-<variant>.tar.gz
@@ -72,7 +81,7 @@ and change it to:
 [start=4]
 4.  Install components: 
 
-For *arm7sf* : 
+For *armv7* : 
 
    opkg --force-checksum install cups_2.2.10-3_armv7-2.6.ipk libcups_2.2.10-3_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk
 
@@ -80,7 +89,12 @@ For *mipselsf* :
 
    opkg --force-checksum install cups_2.2.10-3_mipsel-3.4.ipk libcups_2.2.10-3_mipsel-3.4.ipk cups-filters_1.22.1-2_mipsel-3.4.ipk  liberation-fonts_2.00.1-1_mipsel-3.4.ipk
 
-For Entware-*ng* *mipselsf* (older legacy routers using Entware-ng, ie mipselsf-k2.6):
+For *mipselsf-k2.6-EntNG* (older legacy routers using Entware-ng and kernel 2.6):
+
+    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts
+
+
+For *mipselsf-k2.6-EntBP* (older legacy routers using Entware-backports and kernel 2.6):
 
     opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts
 
