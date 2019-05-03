@@ -11,6 +11,6 @@ Take-away:  build the most important packages... better than having none...
    2.   bash 5  (maybe bash 4 would have worked... https://github.com/Entware/entware-ng-packages/blob/master/utils/bash/Makefile)
    3.   python 3 
    4.   libboost-iostream
-   5.   make
+   5.   mariadb-client?
    10.   and a lot of other stuff (kernel 2.6. problems?)
 6. caution: toolchain had some odd behaviors:  I had bash and xz disabled (checked by make menuconfig and manually) but it still insisted on trying to build them.  I had to disable the Makefile -> Makefile-disabled
