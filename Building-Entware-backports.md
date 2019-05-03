@@ -6,7 +6,7 @@ Take-away:  build the most important packages... better than having none...
 1. Clone Entware-ng
 2. replace feeds.conf with maurerr's feed.conf
 3. make/symlinks
-4. replace old package/nettle with 3.4 or newer
+4. replace old package/nettle with 3.4 or newer & fix /toolchain/config/libubactrace
 5. use attached config -> .config :  disabled the following and more
    1.   xz and lzma
    2.   bash 5  (maybe bash 4 would have worked... https://github.com/Entware/entware-ng-packages/blob/master/utils/bash/Makefile)
