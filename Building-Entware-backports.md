@@ -1,0 +1,10 @@
+Realization:  much stuff may not build at all... lots of aging packages written for 2.4 and 2.6 kernels...
+Take-away:  build the most important packages... better than having none...
+
+1. Clone Entware-ng
+2. replace feeds.conf with maurerr's feed.conf
+3. make/symlinks
+4. replace old package/nettle with 3.4 or newer
+5. use attached config -> .config
+* disabled xz, bash, lzma, python 3 and a lot of other stuff (kernel 2.6. problems?)
+6. caution: toolchain had some odd behaviors:  I had bash and xz disabled (checked by make menuconfig and manually) but it still insisted on trying to build them.  I had to disable the Makefile -> Makefile-disabled
