@@ -1,6 +1,7 @@
 Realization:  much stuff may not build at all... lots of aging packages written for 2.4 and 2.6 kernels...
 Take-away:  build the most important packages... better than having none...
 
+0. This is my experimental method, not maurerr's ... I don't think he has an updated repo of the toolchain..
 1. Clone Entware-ng
 2. replace feeds.conf with maurerr's feed.conf
 3. make/symlinks
