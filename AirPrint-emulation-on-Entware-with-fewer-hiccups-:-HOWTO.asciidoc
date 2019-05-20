@@ -21,6 +21,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 ** Entware-backports [ as of 4/30/19, support is _experimental_ ; this should be normalized soon ]
 * at least **500MB of space** on the /opt partition; recommedation : 2GB
 * **SWAP! You will most likely need to enable swap space, especially if your router has less than 256MB of RAM. **  If  `free`   shows that you have less than 128000 free kb of memory, then you will almost certainly need to turn on swap.  The more complex the printing job, the more memory your system will need; recommendation : 500MB minumum.
+* **If you have an older mipsel router** (like a Belkin ShareMax N300, for instance), you need to seriously consider lowering the resolution of your prints.  See the **Troubleshooting** section regarding slow printing.
 * **IP address** of your router is 'myrouter_ip', and its **hostname** is 'myrouter'.
 * correct user/group added to your router for avahi, and if you have TomatoUSB, you've patched /etc/passwd.  [ see https://github.com/davygravy/AirPrint-on-Entware/wiki/Avahi-and-CUPS-user-setup-on-Entware-ng[Avahi and CUPS user setup on Entware] ]
 * a USB-attached printer that is already connected by p910nd and registered as some /dev/lp0 (or similar) device, tested and known working.
