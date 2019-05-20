@@ -36,7 +36,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 2. Install some base packages, some necessary and others that can just make things easier (like sftp if you need to transfer some files in):
 
     opkg update
-    opkg install wget terminfo zlib libjpeg libexpat dbus avahi-daemon avahi-utils file nano htop libbz2 openssh-sftp-server python-lxml
+    opkg install wget terminfo zlib libjpeg libexpat dbus avahi-daemon avahi-utils file nano htop libbz2 openssh-sftp-server python-lxml -t /opt/tmp
 
 Note that if you are running MerlinWRT, you will not normally have a "root" user, so you'll have to run dbus with another user, such as nobody.  To do this, edit /opt/share/dbus-1/system.conf and find the following line:
 
@@ -84,30 +84,30 @@ Feedname points to the variant name:
 
 For *armv7* : 
 
-   opkg --force-checksum install cups_2.2.10-3_armv7-2.6.ipk libcups_2.2.10-3_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk ghostscript
+   opkg --force-checksum install cups_2.2.10-3_armv7-2.6.ipk libcups_2.2.10-3_armv7-2.6.ipk cups-filters_1.22.1-2_armv7-2.6.ipk liberation-fonts_2.00.1-1_armv7-2.6.ipk ghostscript -t /opt/tmp
 
 For *mipselsf* :
 
-   opkg --force-checksum install cups_2.2.10-3_mipsel-3.4.ipk libcups_2.2.10-3_mipsel-3.4.ipk cups-filters_1.22.1-2_mipsel-3.4.ipk  liberation-fonts_2.00.1-1_mipsel-3.4.ipk ghostscript
+   opkg --force-checksum install cups_2.2.10-3_mipsel-3.4.ipk libcups_2.2.10-3_mipsel-3.4.ipk cups-filters_1.22.1-2_mipsel-3.4.ipk  liberation-fonts_2.00.1-1_mipsel-3.4.ipk ghostscript -t /opt/tmp
 
 For *mipselsf-k2.6-EntNG* (older legacy routers using Entware-ng and kernel 2.6):
 
-    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts ghostscript_9.26-2_mipselsf.ipk 
+    opkg install --force-checksum cups_2.2.6-3_mipselsf.ipk cups-bsd_2.2.6-3_mipselsf.ipk cups-client_2.2.6-3_mipselsf.ipk cups-ppdc_2.2.6-3_mipselsf.ipk cups-locales_2.2.6-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk libcups_2.2.6-3_mipselsf.ipk libcupsimage_2.2.6-3_mipselsf.ipk libcupscgi_2.2.6-3_mipselsf.ipk libcupsmime_2.2.6-3_mipselsf.ipk libcupsppdc_2.2.6-3_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts ghostscript_9.26-2_mipselsf.ipk -t /opt/tmp
 
 
 For *mipselsf-k2.6-EntBP* (older legacy routers using Entware-backports and kernel 2.6):
 
-     opkg install --force-checksum cups_2.2.10-3_mipselsf.ipk libcups_2.2.10-3_mipselsf.ipk cups-filters_1.22.1-2_mipselsf.ipk ghostscript_9.26-2_mipselsf.ipk  qpdf_8.4.0-1_mipselsf.ipk liberation-fonts_2.00.1-1_mipselsf.ipk
+     opkg install --force-checksum cups_2.2.10-3_mipselsf.ipk libcups_2.2.10-3_mipselsf.ipk cups-filters ghostscript -t /opt/tmp
 
 [start=5]
 5. Install additional AirPrint support packages (if you have printer that is not HP, you may want to install the gutenprint package as well):
 
 All variants=**Everyone**
 ```
-opkg install python-cups openssh-sftp-server python-lxml nano 
+opkg install python-cups openssh-sftp-server python-lxml nano -t /opt/tmp
 ```
 
-If you have an **HP Printer and Entware:**
+If you have an **HP Printer and Entware/Entware-Backports:**
 ```
 opkg install hplip-full -t /opt 
 ```
@@ -115,15 +115,9 @@ opkg install hplip-full -t /opt
 If you have an **HP Printer and Entware-NG:**
 ```
 wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/hplip_3.18.12-1_mipselsf.ipk?raw=true -O hplip_3.18.12-1_mipselsf.ipk
-opkg install --force-checksum hplip_3.18.12-1_mipselsf.ipk
+opkg install --force-checksum hplip_3.18.12-1_mipselsf.ipk -t /opt/tmp
 ```
 
-
-If you have an **HP Printer and Entware-Backports:**
-```
-wget-ssl --no-check-certificate  https://github.com/davygravy/AirPrint-on-Entware/blob/master/hplip_3.18.12-1a_mipselsf.ipk?raw=true -O hplip_3.18.12-1a_mipselsf.ipk
-opkg install --force-checksum hplip_3.18.12-1a_mipselsf.ipk
-```
 
 If you have a **Non-HP printer** (maybe this will work... check your docs of your printer)
 ```
@@ -144,9 +138,9 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
      socket://127.0.0.1:9100
 
-9.  Give it a Name, a Description, and a Location, AND check *Share This Printer*.
+9.  Give it a Name, a Description, and a Location, AND check *Share This Printer*. Press *Continue* and wait patiently.
 
-10.  Choose the "Make" of your printer, and after a some moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".
+10.  Choose the "Make" of your printer, press *Continue* and after a some moments of processing, the window will reload.  Chose your printer model, e.g. "HP Color Photosmart c4400 series hpcups (eng)".  Press *Add Printer* and wait patiently.
 
 11.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.   *Also, under *Printers>Administration*: choose your printer as the "Set as Server Default" option.
 
@@ -169,6 +163,8 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 16.  Troubleshooting:
 
+*  *python-lxml* package not found?
+**  This particular package may be optional.  It reformats xml files to be human readable, so some users may not find it to be essential.  Leave it out if you don't need it.  At the time of writing this comment, it was available in all feeds except the Entware-backports feed.
 *  *No output?*
 ** Make sure that Step #12 worked!  If printing a test page through CUPS via p910nd isn't working, then you aren't close yet.  You may want to try to use `lp` to print some simple text as a test. For instance `echo testing | lp`   .
 ** Reboot your router.
