@@ -18,7 +18,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 * Device has one of the following freshly installed:
 ** Entware [ arm7-k2.6 and mipselsf-k3.4 only ]
 ** Entware-ng  [ mipselsf; ie. really mipselsf-k2.6 ]
-** Entware-backports [ as of 4/30/19, support is _experimental_ ; this should be normalized soon ]
+** Entware-backports [ Entware-reloaded for older mipsel Broadcom routers ]
 * at least **500MB of space** on the /opt partition; recommedation : 2GB
 * **SWAP! You will most likely need to enable swap space, especially if your router has less than 256MB of RAM. **  If  `free`   shows that you have less than 128000 free kb of memory, then you will almost certainly need to turn on swap.  The more complex the printing job, the more memory your system will need; recommendation : 500MB minumum.
 * **If you have an older mipsel router** (like a Belkin ShareMax N300, for instance), you need to seriously consider lowering the resolution of your prints.  See the **Troubleshooting** section regarding slow printing.
