@@ -167,6 +167,9 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 *  *python-lxml* package not found?
 **  This particular package may be optional.  It reformats xml files to be human readable, so some users may not find it to be essential.  Leave it out if you don't need it.  At the time of writing this comment, it was available in all feeds except the Entware-backports feed.
+
+    
+
 *  *No output?*
 ** Make sure that Step #12 worked!  If printing a test page through CUPS via p910nd isn't working, then you aren't close yet.  You may want to try to use `lp` to print some simple text as a test. For instance `echo testing | lp`   .
 ** Reboot your router.
