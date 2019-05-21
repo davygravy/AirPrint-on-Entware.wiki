@@ -37,7 +37,7 @@ _Security Comment:_  Make sure you read up on securing CUPS on your device.  Don
 2. Install some base packages, some necessary and others that can just make things easier (like sftp if you need to transfer some files in):
 
     opkg update
-    opkg install wget terminfo zlib libjpeg libexpat dbus avahi-daemon avahi-utils file nano htop libbz2 openssh-sftp-server python-lxml -t /opt/tmp
+    opkg install wget terminfo zlib libjpeg libexpat dbus avahi-daemon avahi-utils file nano htop libbz2 openssh-sftp-server  -t /opt/tmp
 
 Note that if you are running MerlinWRT, you will not normally have a "root" user, so you'll have to run dbus with another user, such as nobody.  To do this, edit /opt/share/dbus-1/system.conf and find the following line:
 
@@ -105,7 +105,7 @@ For *mipselsf-k2.6-EntBP* (older legacy routers using Entware-backports and kern
 
 All variants=**Everyone**
 ```
-opkg install python-cups openssh-sftp-server python-lxml nano -t /opt/tmp
+opkg install python-cups python-lxml nano -t /opt/tmp
 ```
 
 If you have an **HP Printer and Entware/Entware-Backports:**
@@ -145,7 +145,7 @@ image::https://github.com/davygravy/AirPrint-on-Entware/blob/master/CUPS_Admin_w
 
 11.  Set default options for your printer.  Hint:  "Black-only Grayscale", "Plain Paper" and "Fast Draft" are great for printing emails, pdf documents, etc.  Remember that your router has a very basic CPU that is not designed for image processing.  Simpler, lower-resolution output will make your printing go much faster.  Photos or rich graphics may take a long time... or even overwhelm it.   *Also, under *Printers>Administration*: choose your printer as the "Set as Server Default" option.
 
-12.  Under the *Maintenance* tab, chose "Print Test Page".  After 10-20 seconds or so a generic CUPS printer test page should print out.  **Don't go to the next step until you are sure that you can print the test page.**
+12.  Under the *Maintenance* tab, chose "Print Test Page".  After 10-90 seconds or so a generic CUPS printer test page should print out.  You may want to monitor your router's CPU and memory load with  `top` or `htop` while attempting to print this test page.  If you have an older router with less than 128MB RAM, then read the troubleshooting section on "Slow Printing".  **Don't go to the next step until you are sure that you can print the test page.**
 
 13.  cd into the directory with files that you downloaded:
 
