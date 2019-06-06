@@ -9,25 +9,28 @@ Installing:
 
 Usage:
 
-    root@myrouter:/opt/usr/bin# ink
-    ink v0.5.0 (c) 2009 Markus Heinz
-    ink -p "usb"|"parport" [-n <portnumber>] | -d <device_file> | -v
-    'ink -p parport' Query first parallel port printer
-    'ink -p parport -n 1' Query second parallel port printer
-    'ink -p usb' Query first usb port printer
-    'ink -p usb -n 1' Query second usb port printer
-    'ink -p bjnp' Query first bjnp network printer
-    'ink -d /dev/usblp0' Query usb printer on device /dev/usblp0
-    'ink -b printer.my.domain' Query bjnp network printer on printer.my.domain
-    'ink -b 111.222.111.222' Query bjnp network printer on ip-address 111.222.111.222
-    'ink -v' Show version information
+     root@myrouter:/opt/usr/bin# ink -v
+     ink 0.5.3
+     libinklevel 0.9.3
+            
+     root@myrouter:/opt/usr/bin#ink
+     ink -p "usb" [-n <portnumber>] [-t <threshold>]
+     ink -p "bjnp" | -b "bjnp://<printer.my.domain>" | -v
 
+     'ink -p usb' Query first usb port printer
+     'ink -p usb -n 1' Query second usb port printer
+     'ink -p bjnp' Query first bjnp network printer
+     'ink -b bjnp://printer.my.domain' Query bjnp network printer on printer.my.domain
+     'ink -b bjnp://111.222.111.222' Query bjnp network printer on ip-address 111.222.111.222
+     'ink -p usb -t 20' Only print ink levels less than or equal to 20%
+     'ink -v' Show version information
+    
 
 
 
 Setting Up Cron-based "Low Ink" Messages via Email:
 
-Here is a very basic script that I use to check the ink levels.  It works fine on my HP PSC C4480.  I expect another printer might require quite a bit of change, but it works great for me.  Simply set it up as a daily cron job.  NOTE: you'll need to install bc : `opkg install bc`
+Here is a very basic script that I use to check the ink levels.  It works fine on my HP PSC C4480.  I expect another printer might require quite a bit of change, but it works great for me.  Simply set it up as a daily cron job (probably easiest/cleanest to use the Tomato Webif Schedule function for this).  **NOTE**: you'll need to install bc : `opkg install bc`
 
         
         #!/bin/sh
