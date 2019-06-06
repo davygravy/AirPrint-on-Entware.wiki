@@ -27,7 +27,7 @@ Usage:
 
 Setting Up Cron-based "Low Ink" Messages via Email:
 
-Here is a very basic script that I use to check the ink levels.  It works fine on my HP PSC C4480.  I expect another printer might require quite a bit of change, but it works great for me.  Simply set it up as a daily cron job.
+Here is a very basic script that I use to check the ink levels.  It works fine on my HP PSC C4480.  I expect another printer might require quite a bit of change, but it works great for me.  Simply set it up as a daily cron job.  NOTE: you'll need to install bc : `opkg install bc`
 
         
         #!/bin/sh
@@ -55,10 +55,10 @@ Here is a very basic script that I use to check the ink levels.  It works fine o
         
         
         #determine the brand and model of printer
-        printer=`( ink -d /dev/lp0 | head -3 | tail -1 )`
+        printer=`( ink -p usb | head -3 | tail -1 )`
         
         # read all the lines of printer & ink level info > statustext file
-        ink -d /dev/lp0 | tail -n+5 > $statustext
+        ink -p usb | tail -n+5 > $statustext
         
         
         
