@@ -15,15 +15,16 @@ CUPS Admin Webif:  `CUPS-admin-Webif.service`
     </service-group>
 
 p910nd Printer:  `p910nd.service`
-
     <service-group>
-    <name replace-wildcards="yes">DumpsterJet@%h:9100</name>
-    <service protocol="any">
-    <type>_pdl-datastream._tcp</type>
-    <port>9100</port>
-    <txt-record>product=(HP LaserJet 1200 series)</txt-record>
-    </service>
+       <name replace-wildcards="yes">HPC4480@%h:9100</name>
+       <service protocol="any">
+          <type>_pdl-datastream._tcp</type>
+          <port>9100</port>
+          <txt-record>product=(HP Photosmart C4400 series)</txt-record>
+       </service>
     </service-group>
+
+
 
 ssh:  `ssh.service`
 
