@@ -15,8 +15,11 @@ CUPS Admin Webif:  `CUPS-admin-Webif.service`
     </service-group>
 
 p910nd Printer:  `p910nd.service`
-    <service-group>
-       <name replace-wildcards="yes">HPC4480@%h:9100</name>
+
+     <?xml version="1.0" standalone='no'?><!--*-nxml-*-->
+     <!DOCTYPE service-group SYSTEM "avahi-service.dtd">    
+     <service-group>
+     <name replace-wildcards="yes">HPC4480@%h:9100</name>
        <service protocol="any">
           <type>_pdl-datastream._tcp</type>
           <port>9100</port>
